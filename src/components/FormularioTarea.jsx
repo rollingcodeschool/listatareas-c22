@@ -7,8 +7,13 @@ const FormularioTarea = () => {
 
   const handleSubmit = (e)=>{
    e.preventDefault()
+   const tareaBuscada =  listaTareas.find((itemTarea)=> itemTarea.toLowerCase() === tarea.toLowerCase())
+   console.log(tareaBuscada)
+   if(tareaBuscada){
+    return alert('La tarea ya existe')
+   }
    //agregar la tarea al array
-   setListaTareas([...listaTareas, tarea])
+   setListaTareas([...listaTareas, tarea.trim()])
    //limpiar el form
    setTarea('')
   }
