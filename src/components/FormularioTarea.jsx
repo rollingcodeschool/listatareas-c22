@@ -1,9 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ListaTarea from "./ListaTarea";
 
 const FormularioTarea = () => {
   const [listaTareas, setListaTareas] = useState([])
   const [tarea, setTarea] = useState('')
+
+  // esta es la sintaxis de useEffect en montaje y actualizacion de todos los states
+  // useEffect(()=>{
+  //   console.log('Desde el useEffect')
+  // })
+
+  // Este useEffect se ejecuta en montaje y en la actualizacion del state listaTareas
+  useEffect(()=>{
+    console.log('Desde el useEffect')
+    localStorage.setItem('listaTareasKey', JSON.stringify(listaTareas) )
+  },[listaTareas])
 
   const handleSubmit = (e)=>{
    e.preventDefault()
