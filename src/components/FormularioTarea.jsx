@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import ListaTarea from "./ListaTarea";
 
 const FormularioTarea = () => {
-  const [listaTareas, setListaTareas] = useState([])
+  const tareasLocalStorage = JSON.parse(localStorage.getItem('listaTareasKey')) || []
+  const [listaTareas, setListaTareas] = useState(tareasLocalStorage)
   const [tarea, setTarea] = useState('')
 
   // esta es la sintaxis de useEffect en montaje y actualizacion de todos los states
